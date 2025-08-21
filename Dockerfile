@@ -2,7 +2,8 @@ FROM golang:1.21-alpine AS builder
 WORKDIR /app
 COPY . .
 RUN go mod download
-RUN go build -o redis-shake ./cmd/redis-shake
+RUN GOOS=linux GOARCH=amd64 go build -o redis-shake ./cmd/redis-shake
+##RUN go build -o redis-shake ./cmd/redis-shake
 
 FROM alpine:latest
 WORKDIR /app
@@ -13,4 +14,4 @@ COPY entrypoint.sh .
 
 RUN chmod +x entrypoint.sh
 
-ENTRYPOINT ["/bin/sh", "entrypoint.sh"]
+ENTRYPOINT ["./redis-shake"]
